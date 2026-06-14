@@ -21,3 +21,15 @@ module "network_module" {
   igw_name= "tasklikho_igw"
   destination="0.0.0.0/0"
 }
+
+
+module "ec2_module" {
+  source = "./ec2_module"
+  vpc_id = module.network_module.vpc_id
+  cidr_block= module.network_module.cidr_block
+  subnet_id= module.network_module.subnet_id
+  ami_id = "ami-0f8a61b66d1accaee"
+  instance_type = "t3.micro"
+  instance_name = "tasklikho_instance"
+
+}

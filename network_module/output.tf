@@ -8,6 +8,11 @@ output "vpc_id" {
   value=aws_vpc.tasklikho_vpc.id
 }
 
+output "cidr_block"{
+  description = "The CIDR block for the VPC"
+  value=aws_vpc.tasklikho_vpc.cidr_block
+}
+
 output "subnet_nam" {
   description = "this will retrun the subnet name"
   value=aws_subnet.tasklikho_subnet.tags["Name"]
